@@ -176,6 +176,16 @@
       "date": "2026-06-24T09:47:57.539Z",
       "updatedAt": "2026-06-24T09:47:57.567Z",
       "createdAt": "2026-06-24T09:47:57.567Z"
+    },
+    {
+      "_id": "6a4b49e016fa91e04680f4e4",
+      "memberId": "6a4b49e016fa91e04680f4e3",
+      "amount": 1200,
+      "invoiceId": "INV-1783319008569-101",
+      "status": "Partially Paid",
+      "date": "2026-07-06T06:23:28.569Z",
+      "updatedAt": "2026-07-06T06:23:28.586Z",
+      "createdAt": "2026-07-06T06:23:28.586Z"
     }
   ],
   "notifications": [

@@ -10,8 +10,12 @@ import PublicFooter from "./PublicFooter";
 import FloatingActions from "./FloatingActions";
 import type { GalleryImage } from "@/app/actions/gallery";
 import { useRef, useState } from "react";
+import { useMobileKeyboardFix } from "@/hooks/useMobileKeyboardFix";
 
 export default function LandingPage({ initialGalleryImages }: { initialGalleryImages: GalleryImage[] }) {
+  // Call virtual keyboard scroll handler
+  useMobileKeyboardFix();
+
   const { scrollYProgress } = useScroll();
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
   const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);

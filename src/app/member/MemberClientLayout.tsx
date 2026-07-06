@@ -4,6 +4,7 @@ import MemberSidebar from "@/components/member/MemberSidebar";
 import MemberTopbar from "@/components/member/MemberTopbar";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { useMobileKeyboardFix } from "@/hooks/useMobileKeyboardFix";
 
 export default function MemberClientLayout({
   children,
@@ -13,12 +14,15 @@ export default function MemberClientLayout({
   const pathname = usePathname();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
+  // Invoke mobile keyboard adjustment globally for the member portal
+  useMobileKeyboardFix();
+
   if (pathname === "/member/login") {
     return <>{children}</>;
   }
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#0B0F19] text-white">
+    <div className="flex h-[100dvh] overflow-hidden bg-[#0B0F19] text-white">
       {/* Sidebar with mobile toggle support */}
       <MemberSidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
 
@@ -31,7 +35,7 @@ export default function MemberClientLayout({
       )}
 
       {/* Main container with responsive left margin */}
-      <div className="flex-1 lg:ml-64 flex flex-col h-screen overflow-hidden relative">
+      <div className="flex-1 lg:ml-64 flex flex-col h-[100dvh] overflow-hidden relative">
         {/* Futuristic Background Effects */}
         <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary/10 blur-[120px] pointer-events-none" />
         <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-secondary/10 blur-[120px] pointer-events-none" />

@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { UserCircle, ArrowRight, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useMobileKeyboardFix } from "@/hooks/useMobileKeyboardFix";
 
 function LoginFormContent() {
   const { signIn, isLoaded } = useSignIn();
@@ -14,6 +15,10 @@ function LoginFormContent() {
   const { signOut } = useClerk();
   const router = useRouter();
   const searchParams = useSearchParams();
+  
+  // Call virtual keyboard scroll handler
+  useMobileKeyboardFix();
+
   const redirect = searchParams.get("redirect") || "/member";
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -37,7 +42,7 @@ function LoginFormContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0F19] flex items-center justify-center p-6 relative overflow-hidden">
+    <div className="min-h-[100dvh] bg-[#0B0F19] flex items-center justify-center p-6 relative overflow-y-auto">
       {/* Futuristic Background Glows */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <div className="absolute top-[20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-[#00FFB2]/10 blur-[150px]" />

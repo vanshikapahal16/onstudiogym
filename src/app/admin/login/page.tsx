@@ -5,10 +5,14 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { ShieldCheck, ArrowRight, AlertTriangle, User, Lock, Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
+import { useMobileKeyboardFix } from "@/hooks/useMobileKeyboardFix";
 
 function AdminLoginContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  
+  // Call virtual keyboard scroll handler
+  useMobileKeyboardFix();
   
   const [uniqueId, setUniqueId] = useState("");
   const [passkey, setPasskey] = useState("");
@@ -59,7 +63,7 @@ function AdminLoginContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0F19] flex items-center justify-center p-6 relative overflow-hidden">
+    <div className="min-h-[100dvh] bg-[#0B0F19] flex items-center justify-center p-6 relative overflow-y-auto">
       {/* Background Effects */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-[#3B82F6]/20 blur-[150px]" />

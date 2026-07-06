@@ -78,7 +78,8 @@ export default function RequestsPage() {
       </div>
 
       <div className="glass-panel rounded-2xl border border-white/5 overflow-hidden">
-        <div className="overflow-x-auto">
+        {/* Desktop Table View */}
+        <div className="hidden sm:block overflow-x-auto">
           <table className="w-full text-left text-sm whitespace-nowrap">
             <thead className="bg-white/5 border-b border-white/10 text-gray-400">
               <tr>
@@ -140,6 +141,54 @@ export default function RequestsPage() {
               )}
             </tbody>
           </table>
+        </div>
+
+        {/* Mobile Stacked Card View */}
+        <div className="block sm:hidden divide-y divide-white/5">
+          {requests.length === 0 ? (
+            <div className="p-8 text-center text-gray-500">
+              No sign-up requests found.
+            </div>
+          ) : (
+            requests.map((req) => (
+              <div key={req._id} className="p-5 space-y-4 hover:bg-white/[0.01] transition-colors">
+                <div className="flex justify-between items-start gap-4">
+                  <div>
+                    <h4 className="font-bold text-white text-base">{req.fullName}</h4>
+                    <p className="text-xs text-gray-400 mt-1">{req.phoneNumber}</p>
+                    <p className="text-xs text-gray-500 font-mono mt-0.5">{req.email}</p>
+                  </div>
+                  <span
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium shrink-0 ${
+                      req.status === "Approved"
+                        ? "bg-green-500/10 text-green-500 border border-green-500/20"
+                        : req.status === "Rejected"
+                        ? "bg-red-500/10 text-red-500 border border-red-500/20"
+                        : "bg-yellow-500/10 text-yellow-500 border border-yellow-500/20"
+                    }`}
+                  >
+                    {req.status}
+                  </span>
+                </div>
+                
+                <div className="flex justify-between items-center text-xs text-gray-400 border-t border-white/5 pt-3">
+                  <span>Requested On</span>
+                  <span>{new Date(req.createdAt).toLocaleDateString()}</span>
+                </div>
+
+                {req.status === "Pending" && (
+                  <div className="pt-2">
+                    <button
+                      onClick={() => handleApprove(req._id, req.fullName)}
+                      className="w-full py-3 bg-primary text-black hover:bg-primary/95 rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(0,255,178,0.2)] active:scale-[0.98] transition-transform"
+                    >
+                      <Check className="w-4 h-4" /> Approve Member Request
+                    </button>
+                  </div>
+                )}
+              </div>
+            ))
+          )}
         </div>
       </div>
 

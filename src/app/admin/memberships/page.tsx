@@ -75,47 +75,92 @@ export default function MembershipsPage() {
           </div>
         </div>
         
-        <div className="overflow-x-auto p-4">
-          <table className="w-full text-left border-collapse min-w-[800px]">
-            <thead>
-              <tr className="border-b border-white/10">
-                <th className="p-4 text-xs font-medium text-muted-foreground uppercase tracking-wider">Member</th>
-                <th className="p-4 text-xs font-medium text-muted-foreground uppercase tracking-wider">Join Date</th>
-                <th className="p-4 text-xs font-medium text-muted-foreground uppercase tracking-wider">Expiry Date</th>
-                <th className="p-4 text-xs font-medium text-muted-foreground uppercase tracking-wider">Progress</th>
-                <th className="p-4 text-xs font-medium text-muted-foreground uppercase tracking-wider text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/5">
-              {[
-                { name: "Suresh Pillai", join: "01 Jan 2026", expiry: "01 Feb 2026", progress: 95, days: "2 days left", color: "bg-warning" },
-                { name: "Rohit Sharma", join: "15 Oct 2025", expiry: "15 Apr 2026", progress: 60, days: "68 days left", color: "bg-primary" },
-                { name: "Anita Desai", join: "10 Dec 2025", expiry: "10 Jan 2026", progress: 100, days: "Expired", color: "bg-destructive" },
-                { name: "Karan Gupta", join: "05 Feb 2026", expiry: "05 May 2026", progress: 15, days: "85 days left", color: "bg-primary" },
-              ].map((m, i) => (
-                <tr key={i} className="hover:bg-white/5 transition-colors">
-                  <td className="p-4">
-                    <p className="text-sm font-bold text-white">{m.name}</p>
-                  </td>
-                  <td className="p-4 text-sm text-muted-foreground">{m.join}</td>
-                  <td className="p-4 text-sm text-white font-medium">{m.expiry}</td>
-                  <td className="p-4">
-                    <div className="flex items-center gap-3">
-                      <div className="flex-1 h-2 bg-white/10 rounded-full overflow-hidden w-32">
-                        <div className={`h-full ${m.color}`} style={{ width: `${m.progress}%` }} />
-                      </div>
-                      <span className={`text-xs font-medium ${m.progress === 100 ? 'text-destructive' : m.progress > 85 ? 'text-warning' : 'text-muted-foreground'}`}>{m.days}</span>
-                    </div>
-                  </td>
-                  <td className="p-4 text-right">
-                    <button className="px-4 py-2 rounded-lg bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground transition-all text-sm font-medium">
-                      Renew
-                    </button>
-                  </td>
+        <div className="p-4">
+          {/* Desktop Table View */}
+          <div className="hidden sm:block overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-white/10">
+                  <th className="p-4 text-xs font-medium text-muted-foreground uppercase tracking-wider">Member</th>
+                  <th className="p-4 text-xs font-medium text-muted-foreground uppercase tracking-wider">Join Date</th>
+                  <th className="p-4 text-xs font-medium text-muted-foreground uppercase tracking-wider">Expiry Date</th>
+                  <th className="p-4 text-xs font-medium text-muted-foreground uppercase tracking-wider">Progress</th>
+                  <th className="p-4 text-xs font-medium text-muted-foreground uppercase tracking-wider text-right">Action</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-white/5">
+                {[
+                  { name: "Suresh Pillai", join: "01 Jan 2026", expiry: "01 Feb 2026", progress: 95, days: "2 days left", color: "bg-warning" },
+                  { name: "Rohit Sharma", join: "15 Oct 2025", expiry: "15 Apr 2026", progress: 60, days: "68 days left", color: "bg-primary" },
+                  { name: "Anita Desai", join: "10 Dec 2025", expiry: "10 Jan 2026", progress: 100, days: "Expired", color: "bg-destructive" },
+                  { name: "Karan Gupta", join: "05 Feb 2026", expiry: "05 May 2026", progress: 15, days: "85 days left", color: "bg-primary" },
+                ].map((m, i) => (
+                  <tr key={i} className="hover:bg-white/5 transition-colors">
+                    <td className="p-4">
+                      <p className="text-sm font-bold text-white">{m.name}</p>
+                    </td>
+                    <td className="p-4 text-sm text-muted-foreground">{m.join}</td>
+                    <td className="p-4 text-sm text-white font-medium">{m.expiry}</td>
+                    <td className="p-4">
+                      <div className="flex items-center gap-3">
+                        <div className="flex-1 h-2 bg-white/10 rounded-full overflow-hidden w-32">
+                          <div className={`h-full ${m.color}`} style={{ width: `${m.progress}%` }} />
+                        </div>
+                        <span className={`text-xs font-medium ${m.progress === 100 ? 'text-destructive' : m.progress > 85 ? 'text-warning' : 'text-muted-foreground'}`}>{m.days}</span>
+                      </div>
+                    </td>
+                    <td className="p-4 text-right">
+                      <button className="px-4 py-2 rounded-lg bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground transition-all text-sm font-medium">
+                        Renew
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Mobile Stacked Card View */}
+          <div className="block sm:hidden space-y-4">
+            {[
+              { name: "Suresh Pillai", join: "01 Jan 2026", expiry: "01 Feb 2026", progress: 95, days: "2 days left", color: "bg-warning" },
+              { name: "Rohit Sharma", join: "15 Oct 2025", expiry: "15 Apr 2026", progress: 60, days: "68 days left", color: "bg-primary" },
+              { name: "Anita Desai", join: "10 Dec 2025", expiry: "10 Jan 2026", progress: 100, days: "Expired", color: "bg-destructive" },
+              { name: "Karan Gupta", join: "05 Feb 2026", expiry: "05 May 2026", progress: 15, days: "85 days left", color: "bg-primary" },
+            ].map((m, i) => (
+              <div key={i} className="p-4 rounded-2xl border border-white/10 bg-white/5 space-y-3">
+                <div className="flex justify-between items-start">
+                  <h4 className="font-bold text-white text-base">{m.name}</h4>
+                  <span className={`text-xs font-bold px-2 py-0.5 rounded ${m.progress === 100 ? 'text-destructive bg-destructive/10' : m.progress > 85 ? 'text-warning bg-warning/10' : 'text-primary bg-primary/10'}`}>
+                    {m.days}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 text-xs border-t border-white/5 pt-2">
+                  <div>
+                    <p className="text-slate-500 text-[9px] uppercase font-bold">Join Date</p>
+                    <p className="font-medium text-white">{m.join}</p>
+                  </div>
+                  <div>
+                    <p className="text-slate-500 text-[9px] uppercase font-bold">Expiry Date</p>
+                    <p className="font-medium text-white">{m.expiry}</p>
+                  </div>
+                </div>
+
+                <div className="space-y-1 pt-1">
+                  <div className="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+                    <div className={`h-full ${m.color}`} style={{ width: `${m.progress}%` }} />
+                  </div>
+                </div>
+
+                <div className="pt-2 border-t border-white/5">
+                  <button className="w-full py-2.5 bg-primary/10 text-primary border border-primary/20 hover:bg-primary hover:text-black rounded-xl font-bold text-xs transition-colors">
+                    Renew Membership
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </motion.div>
     </div>

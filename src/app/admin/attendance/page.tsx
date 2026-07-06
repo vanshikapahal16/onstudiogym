@@ -313,36 +313,71 @@ export default function AdminAttendancePage() {
                   </p>
                 </div>
               ) : (
-                <table className="w-full text-left border-collapse table-auto text-xs">
-                  <thead>
-                    <tr className="border-b border-white/5 text-slate-500 uppercase tracking-wider font-extrabold text-[10px]">
-                      <th className="pb-3 font-bold">Member Name</th>
-                      <th className="pb-3 font-bold">Email</th>
-                      <th className="pb-3 font-bold">Date</th>
-                      <th className="pb-3 font-bold">Time</th>
-                      <th className="pb-3 font-bold">Status</th>
-                      <th className="pb-3 font-bold text-right">User ID</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-white/5">
+                <>
+                  {/* Desktop Table View */}
+                  <div className="hidden sm:block overflow-x-auto">
+                    <table className="w-full text-left border-collapse table-auto text-xs">
+                      <thead>
+                        <tr className="border-b border-white/5 text-slate-500 uppercase tracking-wider font-extrabold text-[10px]">
+                          <th className="pb-3 font-bold">Member Name</th>
+                          <th className="pb-3 font-bold hidden md:table-cell">Email</th>
+                          <th className="pb-3 font-bold">Date</th>
+                          <th className="pb-3 font-bold">Time</th>
+                          <th className="pb-3 font-bold">Status</th>
+                          <th className="pb-3 font-bold text-right hidden lg:table-cell">User ID</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-white/5">
+                        {logs.map((log) => (
+                          <tr key={log._id} className="hover:bg-white/[0.02] transition-colors">
+                            <td className="py-3.5 font-bold text-white text-sm">{log.name}</td>
+                            <td className="py-3.5 text-slate-400 font-mono hidden md:table-cell">{log.email}</td>
+                            <td className="py-3.5 font-medium text-white">{log.date}</td>
+                            <td className="py-3.5 text-slate-300 font-mono text-sm">{log.time}</td>
+                            <td className="py-3.5">
+                              <span className="inline-flex px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#00FFB2]/10 text-[#00FFB2] border border-[#00FFB2]/20">
+                                {log.status}
+                              </span>
+                            </td>
+                            <td className="py-3.5 text-right font-mono text-slate-600 text-[10px] hidden lg:table-cell" title={log.userId}>
+                              {log.userId.substring(0, 8)}...
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  {/* Mobile Stacked Card View */}
+                  <div className="block sm:hidden space-y-4">
                     {logs.map((log) => (
-                      <tr key={log._id} className="hover:bg-white/[0.02] transition-colors">
-                        <td className="py-3.5 font-bold text-white text-sm">{log.name}</td>
-                        <td className="py-3.5 text-slate-400 font-mono">{log.email}</td>
-                        <td className="py-3.5 font-medium text-white">{log.date}</td>
-                        <td className="py-3.5 text-slate-300 font-mono text-sm">{log.time}</td>
-                        <td className="py-3.5">
-                          <span className="inline-flex px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#00FFB2]/10 text-[#00FFB2] border border-[#00FFB2]/20">
+                      <div key={log._id} className="p-4 rounded-2xl border border-white/5 bg-white/[0.02] space-y-3">
+                        <div className="flex justify-between items-start">
+                          <div>
+                            <p className="text-sm font-bold text-white">{log.name}</p>
+                            <p className="text-xxs text-slate-400 font-mono mt-0.5">{log.email}</p>
+                          </div>
+                          <span className="inline-flex px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider bg-[#00FFB2]/10 text-[#00FFB2] border border-[#00FFB2]/20">
                             {log.status}
                           </span>
-                        </td>
-                        <td className="py-3.5 text-right font-mono text-slate-600 text-[10px]" title={log.userId}>
-                          {log.userId.substring(0, 8)}...
-                        </td>
-                      </tr>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2 text-xs border-t border-white/5 pt-2">
+                          <div>
+                            <p className="text-slate-500 text-[9px] uppercase font-bold">Date</p>
+                            <p className="font-medium text-white">{log.date}</p>
+                          </div>
+                          <div>
+                            <p className="text-slate-500 text-[9px] uppercase font-bold">Time</p>
+                            <p className="font-mono text-slate-300">{log.time}</p>
+                          </div>
+                        </div>
+                        <div className="text-[10px] text-slate-600 font-mono border-t border-white/5 pt-2">
+                          ID: {log.userId}
+                        </div>
+                      </div>
                     ))}
-                  </tbody>
-                </table>
+                  </div>
+                </>
               )}
             </div>
 

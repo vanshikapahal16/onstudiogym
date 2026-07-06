@@ -341,9 +341,9 @@ export default function SettingsPage() {
                         <tr className="border-b border-white/5 text-xs text-white uppercase tracking-wider">
                           <th className="py-3 px-4">Name</th>
                           <th className="py-3 px-4">Role</th>
-                          <th className="py-3 px-4">Phone</th>
-                          <th className="py-3 px-4">Email</th>
-                          <th className="py-3 px-4">Created</th>
+                          <th className="py-3 px-4 hidden sm:table-cell">Phone</th>
+                          <th className="py-3 px-4 hidden md:table-cell">Email</th>
+                          <th className="py-3 px-4 hidden lg:table-cell">Created</th>
                           <th className="py-3 px-4 text-right">Actions</th>
                         </tr>
                       </thead>
@@ -363,9 +363,9 @@ export default function SettingsPage() {
                                   {admin.role}
                                 </span>
                               </td>
-                              <td className="py-3 px-4 text-white/80 font-mono">{admin.phone}</td>
-                              <td className="py-3 px-4 truncate max-w-[150px]">{admin.email || <span className="text-gray-500 italic text-[11px]">None</span>}</td>
-                              <td className="py-3 px-4 text-xs">{new Date(admin.createdAt).toLocaleDateString()}</td>
+                              <td className="py-3 px-4 text-white/80 font-mono hidden sm:table-cell">{admin.phone}</td>
+                              <td className="py-3 px-4 truncate max-w-[150px] hidden md:table-cell">{admin.email || <span className="text-gray-500 italic text-[11px]">None</span>}</td>
+                              <td className="py-3 px-4 text-xs hidden lg:table-cell">{new Date(admin.createdAt).toLocaleDateString()}</td>
                               <td className="py-3 px-4 text-right">
                                 <button
                                   onClick={() => handleDemoteAdmin(admin._id, admin.name)}

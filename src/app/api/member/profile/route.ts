@@ -72,8 +72,13 @@ export async function PUT(req: NextRequest) {
     // Handle base64 image upload to Cloudinary (or mock fallback)
     if (profileImage) {
       if (profileImage.startsWith("data:image/")) {
-        const uploadRes = await uploadImage(profileImage);
-        member.profileImage = uploadRes.url;
+        try {
+          const uploadRes = await uploadImage(profileImage);
+          member.profileImage = uploadRes.url;
+        } catch (err) {
+          console.error("Failed to upload profile image, using base64 fallback:", err);
+          member.profileImage = profileImage;
+        }
       } else {
         member.profileImage = profileImage;
       }

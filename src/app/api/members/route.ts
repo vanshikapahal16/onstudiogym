@@ -149,7 +149,8 @@ export async function POST(req: NextRequest) {
         const uploadResult = await uploadImage(profileImage);
         profileImageUrl = uploadResult.url;
       } catch (err) {
-        console.error("Failed to upload profile image:", err);
+        console.error("Failed to upload profile image, using base64 fallback:", err);
+        profileImageUrl = profileImage;
       }
     } else if (profileImage) {
       profileImageUrl = profileImage;

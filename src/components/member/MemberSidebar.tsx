@@ -71,7 +71,7 @@ export default function MemberSidebar({ isOpen, onClose }: MemberSidebarProps) {
 
   return (
     <aside
-      className={`w-64 h-screen fixed left-0 top-0 border-r border-white/10 glass-panel flex flex-col z-50 transition-transform duration-300 lg:translate-x-0 bg-[#0B0F19]/95 backdrop-blur-xl ${
+      className={`w-64 h-[100dvh] fixed left-0 top-0 border-r border-white/10 glass-panel flex flex-col z-50 transition-transform duration-300 lg:translate-x-0 bg-[#0B0F19]/95 backdrop-blur-xl ${
         isOpen ? "translate-x-0" : "-translate-x-full"
       }`}
     >

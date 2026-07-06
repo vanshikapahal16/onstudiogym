@@ -77,7 +77,9 @@ export async function addGalleryImage(fileStr: string, caption: string) {
         imageUrl = uploadResult.url;
         publicId = uploadResult.publicId;
       } catch (err) {
-        console.error("Failed to upload gallery image to Cloudinary:", err);
+        console.error("Failed to upload gallery image to Cloudinary. Storing as base64 data URL fallback:", err);
+        imageUrl = fileStr;
+        publicId = `data_${Date.now()}`;
       }
     } else if (fileStr) {
       imageUrl = fileStr;

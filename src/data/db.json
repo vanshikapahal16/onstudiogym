@@ -178,14 +178,14 @@
       "createdAt": "2026-06-24T09:47:57.567Z"
     },
     {
-      "_id": "6a4b49e016fa91e04680f4e4",
-      "memberId": "6a4b49e016fa91e04680f4e3",
+      "_id": "6a4b4f6ba2fef6aa64324053",
+      "memberId": "6a4b4f6ba2fef6aa64324052",
       "amount": 1200,
-      "invoiceId": "INV-1783319008569-101",
+      "invoiceId": "INV-1783320427182-101",
       "status": "Partially Paid",
-      "date": "2026-07-06T06:23:28.569Z",
-      "updatedAt": "2026-07-06T06:23:28.586Z",
-      "createdAt": "2026-07-06T06:23:28.586Z"
+      "date": "2026-07-06T06:47:07.182Z",
+      "updatedAt": "2026-07-06T06:47:07.199Z",
+      "createdAt": "2026-07-06T06:47:07.199Z"
     }
   ],
   "notifications": [

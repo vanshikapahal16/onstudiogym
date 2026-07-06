@@ -42,7 +42,7 @@ export default function AdminClientLayout({
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
         
         <Topbar onMenuClick={() => setIsSidebarOpen(!isSidebarOpen)} />
-        <main className="flex-1 overflow-y-auto p-4 sm:p-8 relative z-10 custom-scrollbar">
+        <main className="flex-1 overflow-y-auto p-4 sm:p-8 relative custom-scrollbar">
           {children}
         </main>
       </div>

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, Dumbbell, PlayCircle, Star, Clock, Loader2, X, CheckCircle2 } from "lucide-react";
+import SafeImage from "@/components/ui/SafeImage";
 
 const categories = [
   "All", "Chest", "Back", "Shoulder", "Legs", "Cardio", "Beginner"
@@ -31,6 +32,11 @@ export default function ExerciseLibrary() {
   const [selectedExercise, setSelectedExercise] = useState<ExerciseItem | null>(null);
 
   useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get("search");
+      if (q) setSearchQuery(q);
+    }
     fetchExercises();
   }, []);
 
@@ -124,9 +130,10 @@ export default function ExerciseLibrary() {
               className="glass-panel rounded-3xl overflow-hidden border border-white/10 group hover:border-primary/50 transition-colors duration-500 flex flex-col cursor-pointer"
             >
               <div className="relative aspect-video overflow-hidden bg-black/50">
-                <img 
-                  src={exercise.img} 
-                  alt={exercise.title} 
+                <SafeImage
+                  src={exercise.img}
+                  fallbackSrc="/images/gym/coach_stairs.webp"
+                  alt={exercise.title}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80 group-hover:opacity-100"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19] to-transparent" />
@@ -178,16 +185,17 @@ export default function ExerciseLibrary() {
       {/* Exercise Details Modal Overlay */}
       <AnimatePresence>
         {selectedExercise && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
+          <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="w-full max-w-2xl bg-[#0B0F19] border border-white/10 rounded-3xl overflow-hidden relative shadow-[0_0_50px_rgba(0,255,178,0.15)] flex flex-col max-h-[90vh] my-8"
+              className="w-full max-w-2xl bg-[#0B0F19] border border-white/10 rounded-3xl overflow-hidden relative shadow-[0_0_50px_rgba(0,255,178,0.15)] flex flex-col max-h-[90dvh] my-4 sm:my-8"
             >
               {/* Close Button */}
               <button
                 onClick={() => setSelectedExercise(null)}
+                aria-label="Close exercise details"
                 className="absolute top-4 right-4 p-2 rounded-xl bg-black/60 border border-white/10 hover:bg-white/10 text-white transition-all cursor-pointer z-10"
               >
                 <X className="w-4 h-4" />
@@ -195,9 +203,11 @@ export default function ExerciseLibrary() {
 
               {/* Modal Banner Image */}
               <div className="relative h-48 sm:h-60 w-full overflow-hidden shrink-0">
-                <img
+                <SafeImage
                   src={selectedExercise.img}
+                  fallbackSrc="/images/gym/coach_stairs.webp"
                   alt={selectedExercise.title}
+                  loading="eager"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19] via-[#0B0F19]/40 to-transparent" />

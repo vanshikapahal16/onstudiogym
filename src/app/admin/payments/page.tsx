@@ -255,7 +255,7 @@ export default function PaymentsPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="lg:col-span-2 glass-panel rounded-2xl border border-white/10 flex flex-col overflow-hidden h-[520px]"
+          className="lg:col-span-2 glass-panel rounded-2xl border border-white/10 flex flex-col overflow-hidden min-h-[340px] lg:h-[520px]"
         >
           <div className="p-6 border-b border-white/10 flex justify-between items-center bg-white/5">
             <h3 className="text-lg font-bold text-white">Recent Transactions</h3>
@@ -467,7 +467,7 @@ export default function PaymentsPage() {
                     placeholder="Enter amount received..."
                     value={payAmount}
                     onChange={(e) => setPayAmount(e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary/50 text-base font-bold"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-white focus:outline-none focus:border-primary/50 text-base font-bold"
                   />
                 </div>
               </div>
@@ -537,15 +537,15 @@ export default function PaymentsPage() {
                 {/* Printable Invoice Container */}
                 <div 
                   id="printable-invoice" 
-                  className="p-6 rounded-2xl bg-white text-black border border-gray-200 shadow-lg space-y-6 font-sans"
+                  className="p-4 sm:p-6 rounded-2xl bg-white text-black border border-gray-200 shadow-lg space-y-5 font-sans"
                 >
-                  <div className="flex justify-between items-start border-b border-gray-200 pb-4">
+                  <div className="flex flex-wrap justify-between items-start gap-3 border-b border-gray-200 pb-4">
                     <div>
-                      <h2 className="text-2xl font-black tracking-tight text-black">ON FITNESS STUDIO</h2>
+                      <h2 className="text-xl sm:text-2xl font-black tracking-tight text-black">ON FITNESS STUDIO</h2>
                       <p className="text-xs text-gray-500 font-medium">Ganaur, Haryana (Owner: Sukchain Pahal)</p>
                       <p className="text-[10px] text-gray-400 font-medium">contact@onfitness.com | +91 9017319009</p>
                     </div>
-                    <div className="text-right">
+                    <div className="sm:text-right">
                       <span className="inline-block bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase px-2 py-0.5 rounded">
                         {activeInvoice.status}
                       </span>

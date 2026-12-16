@@ -9,18 +9,17 @@ cloudinary.config({
 });
 
 export async function uploadImage(fileStr: string): Promise<{ publicId: string; url: string }> {
-  // If no Cloudinary credentials are provided, return a mock URL using Unsplash
+  // If Cloudinary credentials are missing/mocked, store the data URL or path directly
+  // so uploaded images always render accurately instead of returning a broken placeholder URL.
   if (
     !process.env.CLOUDINARY_CLOUD_NAME ||
     process.env.CLOUDINARY_CLOUD_NAME === "mock_cloud" ||
     process.env.CLOUDINARY_CLOUD_NAME === "test"
   ) {
-    console.log("⚠️ Missing Cloudinary Credentials. Using simulated local storage.");
+    console.log("⚠️ Missing Cloudinary Credentials. Storing media URL/data directly.");
     return {
-      publicId: `mock_${Date.now()}`,
-      url: fileStr.startsWith("data:") 
-        ? "https://images.unsplash.com/photo-1517838357463-d25dfeac3438?q=80&w=600" 
-        : fileStr,
+      publicId: `local_${Date.now()}`,
+      url: fileStr,
     };
   }
 
@@ -40,8 +39,13 @@ export async function uploadImage(fileStr: string): Promise<{ publicId: string; 
 }
 
 export async function deleteImage(publicId: string, isVideo: boolean = false): Promise<void> {
-  if (publicId.startsWith("mock_")) {
-    console.log(`⚠️ Mock Image Deleted: ${publicId}`);
+  if (
+    !publicId ||
+    publicId.startsWith("mock_") ||
+    publicId.startsWith("local_") ||
+    publicId.startsWith("data_") ||
+    publicId.startsWith("default_")
+  ) {
     return;
   }
 

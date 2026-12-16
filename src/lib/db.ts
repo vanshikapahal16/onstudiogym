@@ -746,7 +746,7 @@ function initMockDatabase() {
         target: "Latissimus Dorsi",
         reps: "4 sets x 10 reps",
         duration: "10 mins",
-        img: "https://images.unsplash.com/photo-1605296867304-46d5465a25f1?q=80&w=600",
+        img: "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=600",
         instructions: [
           "Grip the pulldown bar wider than shoulder-width.",
           "Pull bar down to upper chest, squeezing lats.",
@@ -1213,9 +1213,31 @@ function initMockDatabase() {
     data.attendance = [];
   }
   const origAttendanceLength = data.attendance.length;
-  data.attendance = data.attendance.filter((a: any) => a.memberId && memberIds.has(a.memberId.toString()));
+  data.attendance = data.attendance.filter((a: any) => {
+    const uid = a.userId || a.memberId;
+    return uid && memberIds.has(uid.toString());
+  });
   if (data.attendance.length !== origAttendanceLength) {
     dataChanged = true;
+  }
+
+  // Repair any broken 404 Lat Pulldown URL or broken mock gallery entry in JSON DB
+  if (Array.isArray(data.exercises)) {
+    for (const ex of data.exercises) {
+      if (ex.img && ex.img.includes("photo-1605296867304-46d5465a25f1")) {
+        ex.img = "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=600";
+        dataChanged = true;
+      }
+    }
+  }
+  if (Array.isArray(data.gallery)) {
+    const origGalLen = data.gallery.length;
+    data.gallery = data.gallery.filter(
+      (g: any) => !g.url || !g.url.includes("photo-1517838357463-d25dfeac3438")
+    );
+    if (data.gallery.length !== origGalLen) {
+      dataChanged = true;
+    }
   }
 
   if (dataChanged) {
@@ -1439,10 +1461,25 @@ async function seedDatabaseIfEmpty() {
     try {
       const AttendanceModule = await import("../models/Attendance");
       const Attendance = mongoose.models.Attendance || AttendanceModule.default || AttendanceModule;
-      const deletedAttendance = await Attendance.deleteMany({ memberId: { $nin: validIds } });
+      const deletedAttendance = await Attendance.deleteMany({ userId: { $nin: validIds } });
       if (deletedAttendance.deletedCount > 0) {
         console.log(`🗑️ Cleaned up ${deletedAttendance.deletedCount} orphaned attendance records from real database.`);
       }
+    } catch (err) {}
+
+    // Repair broken 404 Exercise / Gallery URLs in real database
+    try {
+      const ExerciseModule = await import("../models/Exercise");
+      const Exercise = mongoose.models.Exercise || ExerciseModule.default || ExerciseModule;
+      await Exercise.updateMany(
+        { img: "https://images.unsplash.com/photo-1605296867304-46d5465a25f1?q=80&w=600" },
+        { $set: { img: "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=600" } }
+      );
+      const GalleryModule = await import("../models/Gallery");
+      const Gallery = mongoose.models.Gallery || GalleryModule.default || GalleryModule;
+      await Gallery.deleteMany({
+        url: "https://images.unsplash.com/photo-1517838357463-d25dfeac3438?q=80&w=600",
+      });
     } catch (err) {}
 
     // 3. Seed Default Exercises
@@ -1551,7 +1588,7 @@ async function seedDatabaseIfEmpty() {
             target: "Latissimus Dorsi",
             reps: "4 sets x 10 reps",
             duration: "10 mins",
-            img: "https://images.unsplash.com/photo-1605296867304-46d5465a25f1?q=80&w=600",
+            img: "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=600",
             instructions: [
               "Grip the pulldown bar wider than shoulder-width.",
               "Pull bar down to upper chest, squeezing lats.",

@@ -30,6 +30,7 @@ export default function SettingsPage() {
   const [formSuccess, setFormSuccess] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [deleteError, setDeleteError] = useState("");
+  const [gymSavedMsg, setGymSavedMsg] = useState("");
 
   useEffect(() => {
     fetchProfile();
@@ -210,8 +211,20 @@ export default function SettingsPage() {
                     </div>
                   </div>
 
+                  {gymSavedMsg && (
+                    <div className="bg-primary/10 border border-primary/30 text-primary rounded-xl p-3 text-xs font-semibold">
+                      {gymSavedMsg}
+                    </div>
+                  )}
                   <div className="flex justify-end pt-4 border-t border-white/10">
-                    <button type="button" className="px-6 py-2.5 rounded-xl bg-primary text-primary-foreground font-bold hover:bg-primary/90 transition-all shadow-[0_0_15px_rgba(0,255,178,0.3)]">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setGymSavedMsg("Gym details saved for this session.");
+                        setTimeout(() => setGymSavedMsg(""), 3500);
+                      }}
+                      className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-primary text-primary-foreground font-bold hover:bg-primary/90 transition-all shadow-[0_0_15px_rgba(0,255,178,0.3)] cursor-pointer"
+                    >
                       Save Changes
                     </button>
                   </div>
@@ -335,13 +348,14 @@ export default function SettingsPage() {
                 ) : admins.length === 0 ? (
                   <div className="text-center py-6 text-sm text-muted-foreground">No administrator records found.</div>
                 ) : (
-                  <div className="overflow-x-auto">
+                  <>
+                  <div className="hidden sm:block overflow-x-auto">
                     <table className="w-full text-left text-sm text-muted-foreground">
                       <thead>
                         <tr className="border-b border-white/5 text-xs text-white uppercase tracking-wider">
                           <th className="py-3 px-4">Name</th>
                           <th className="py-3 px-4">Role</th>
-                          <th className="py-3 px-4 hidden sm:table-cell">Phone</th>
+                          <th className="py-3 px-4">Phone</th>
                           <th className="py-3 px-4 hidden md:table-cell">Email</th>
                           <th className="py-3 px-4 hidden lg:table-cell">Created</th>
                           <th className="py-3 px-4 text-right">Actions</th>
@@ -363,14 +377,14 @@ export default function SettingsPage() {
                                   {admin.role}
                                 </span>
                               </td>
-                              <td className="py-3 px-4 text-white/80 font-mono hidden sm:table-cell">{admin.phone}</td>
+                              <td className="py-3 px-4 text-white/80 font-mono">{admin.phone}</td>
                               <td className="py-3 px-4 truncate max-w-[150px] hidden md:table-cell">{admin.email || <span className="text-gray-500 italic text-[11px]">None</span>}</td>
                               <td className="py-3 px-4 text-xs hidden lg:table-cell">{new Date(admin.createdAt).toLocaleDateString()}</td>
                               <td className="py-3 px-4 text-right">
                                 <button
                                   onClick={() => handleDemoteAdmin(admin._id, admin.name)}
                                   disabled={isPrimaryOwner || isSelf}
-                                  className="p-2 rounded-lg text-yellow-400 hover:bg-yellow-500/10 disabled:opacity-30 disabled:cursor-not-allowed hover:text-yellow-300 transition-colors mr-1"
+                                  className="p-2 rounded-lg text-yellow-400 hover:bg-yellow-500/10 disabled:opacity-30 disabled:cursor-not-allowed hover:text-yellow-300 transition-colors mr-1 cursor-pointer"
                                   title={isPrimaryOwner ? "Primary owner cannot be demoted" : isSelf ? "You cannot demote yourself" : "Demote to Member"}
                                 >
                                   <ShieldAlert className="w-4 h-4" />
@@ -378,7 +392,7 @@ export default function SettingsPage() {
                                 <button
                                   onClick={() => handleDeleteAdmin(admin._id)}
                                   disabled={isPrimaryOwner || isSelf}
-                                  className="p-2 rounded-lg text-red-400 hover:bg-red-500/10 disabled:opacity-30 disabled:cursor-not-allowed hover:text-red-300 transition-colors"
+                                  className="p-2 rounded-lg text-red-400 hover:bg-red-500/10 disabled:opacity-30 disabled:cursor-not-allowed hover:text-red-300 transition-colors cursor-pointer"
                                   title={isPrimaryOwner ? "Primary owner cannot be deleted" : isSelf ? "You cannot delete yourself" : "Delete administrator"}
                                 >
                                   <Trash2 className="w-4 h-4" />
@@ -390,6 +404,45 @@ export default function SettingsPage() {
                       </tbody>
                     </table>
                   </div>
+                  <div className="block sm:hidden space-y-3">
+                    {admins.map((admin) => {
+                      const isPrimaryOwner = admin.phone === "9588715527";
+                      const isSelf = currentAdmin?._id === admin._id || currentAdmin?.id === admin._id;
+                      return (
+                        <div key={admin._id} className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <p className="font-bold text-white text-sm truncate">{admin.name}</p>
+                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                              admin.role === "superadmin"
+                                ? "bg-primary/10 text-primary border border-primary/20"
+                                : "bg-white/10 text-white border border-white/10"
+                            }`}>
+                              {admin.role}
+                            </span>
+                          </div>
+                          <p className="text-xs text-white/80 font-mono">{admin.phone}</p>
+                          {admin.email && <p className="text-xs text-muted-foreground break-all">{admin.email}</p>}
+                          <div className="flex justify-end gap-2 pt-2 border-t border-white/5">
+                            <button
+                              onClick={() => handleDemoteAdmin(admin._id, admin.name)}
+                              disabled={isPrimaryOwner || isSelf}
+                              className="px-3 py-1.5 rounded-lg bg-yellow-500/10 text-yellow-400 disabled:opacity-30 text-xs font-semibold flex items-center gap-1 cursor-pointer"
+                            >
+                              <ShieldAlert className="w-3.5 h-3.5" /> Demote
+                            </button>
+                            <button
+                              onClick={() => handleDeleteAdmin(admin._id)}
+                              disabled={isPrimaryOwner || isSelf}
+                              className="px-3 py-1.5 rounded-lg bg-red-500/10 text-red-400 disabled:opacity-30 text-xs font-semibold flex items-center gap-1 cursor-pointer"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" /> Delete
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  </>
                 )}
               </div>
             </div>

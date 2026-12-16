@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { revalidatePath } from "next/cache";
 import { connectToDatabase } from "@/lib/db";
 import Gallery from "@/models/Gallery";
 import { uploadImage, deleteImage } from "@/lib/cloudinary";
@@ -9,7 +10,9 @@ import { sendSuccess, sendUnauthorized, sendError, sendNotFound } from "@/utils/
 export async function GET(req: NextRequest) {
   try {
     await connectToDatabase();
-    const images = await Gallery.find({}).sort({ order: 1, createdAt: -1 });
+    const images = await Gallery.find({
+      url: { $ne: "https://images.unsplash.com/photo-1517838357463-d25dfeac3438?q=80&w=600" },
+    }).sort({ order: 1, createdAt: -1 });
     return sendSuccess("Gallery images loaded", { images });
   } catch (error) {
     return sendError("Failed to fetch gallery images", error, 500);
@@ -40,6 +43,9 @@ export async function POST(req: NextRequest) {
       caption,
       order: order || 0,
     });
+
+    revalidatePath("/");
+    revalidatePath("/admin/gallery");
 
     return sendSuccess("Image uploaded to gallery and Cloudinary", { galleryItem }, 201);
   } catch (error) {

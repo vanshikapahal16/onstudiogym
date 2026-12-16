@@ -2,11 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Camera, User, Phone, MapPin, Mail, ShieldCheck, Save } from "lucide-react";
+import { Camera, User, Phone, MapPin, Mail, ShieldCheck, Save, CheckCircle2, AlertCircle } from "lucide-react";
+import { compressImageFile } from "@/lib/imageUtils";
+import SafeImage from "@/components/ui/SafeImage";
 
 export default function MemberProfile() {
   const [isEditing, setIsEditing] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [feedback, setFeedback] = useState<{ type: "success" | "error"; text: string } | null>(null);
   const [profile, setProfile] = useState({
     name: "",
     email: "",
@@ -48,6 +52,8 @@ export default function MemberProfile() {
   }, []);
 
   const handleSave = async () => {
+    setSaving(true);
+    setFeedback(null);
     try {
       const res = await fetch("/api/member/profile", {
         method: "PUT",
@@ -63,24 +69,27 @@ export default function MemberProfile() {
       const data = await res.json();
       if (res.ok && data.success) {
         setIsEditing(false);
-        alert("Profile updated successfully");
+        setFeedback({ type: "success", text: "Profile updated successfully!" });
       } else {
-        alert(data.message || "Failed to update profile");
+        setFeedback({ type: "error", text: data.message || "Failed to update profile" });
       }
     } catch (err) {
       console.error("Error updating profile:", err);
-      alert("An error occurred while updating profile");
+      setFeedback({ type: "error", text: "An error occurred while updating profile" });
+    } finally {
+      setSaving(false);
     }
   };
 
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setProfile((prev) => ({ ...prev, profileImage: reader.result as string }));
-      };
-      reader.readAsDataURL(file);
+      try {
+        const compressed = await compressImageFile(file, 800, 0.82);
+        setProfile((prev) => ({ ...prev, profileImage: compressed }));
+      } catch {
+        setFeedback({ type: "error", text: "Failed to process selected image." });
+      }
     }
   };
 
@@ -110,11 +119,27 @@ export default function MemberProfile() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
-        className="glass-panel rounded-3xl p-8 border border-white/10"
+        className="glass-panel rounded-3xl p-5 sm:p-8 border border-white/10"
       >
-        <div className="flex flex-col md:flex-row gap-8 items-start">
+        {feedback && (
+          <div
+            className={`mb-6 rounded-xl p-3.5 text-xs font-semibold flex items-center gap-2 border ${
+              feedback.type === "error"
+                ? "bg-red-500/10 border-red-500/30 text-red-400"
+                : "bg-primary/10 border-primary/30 text-primary"
+            }`}
+          >
+            {feedback.type === "error" ? (
+              <AlertCircle className="w-4 h-4 shrink-0" />
+            ) : (
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+            )}
+            <span>{feedback.text}</span>
+          </div>
+        )}
+        <div className="flex flex-col md:flex-row gap-8 items-center md:items-start">
           {/* Profile Picture */}
-          <div className="flex flex-col items-center gap-4">
+          <div className="flex flex-col items-center gap-4 w-full md:w-auto">
             <div 
               className="relative group cursor-pointer"
               onClick={() => {
@@ -133,13 +158,15 @@ export default function MemberProfile() {
               />
               <div className="w-32 h-32 rounded-full bg-gradient-to-tr from-primary to-secondary p-1 group-hover:neon-glow transition-all duration-300">
                 <div className="w-full h-full bg-background rounded-full overflow-hidden border-2 border-background relative">
-                  <img 
-                    src={profile.profileImage || `https://ui-avatars.com/api/?name=${encodeURIComponent(profile.name || "Member")}&background=random`} 
-                    alt={profile.name} 
-                    className="w-full h-full object-cover" 
+                  <SafeImage
+                    src={profile.profileImage || `https://ui-avatars.com/api/?name=${encodeURIComponent(profile.name || "Member")}&background=random`}
+                    alt={profile.name || "Member profile"}
+                    fallbackText={(profile.name || "M").charAt(0).toUpperCase()}
+                    containerClassName="text-3xl"
+                    className="w-full h-full object-cover"
                   />
                   {isEditing && (
-                    <div className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
                       <Camera className="w-8 h-8 text-white" />
                     </div>
                   )}
@@ -163,7 +190,7 @@ export default function MemberProfile() {
 
           {/* Profile Details Form */}
           <div className="flex-1 w-full space-y-6">
-            <div className="flex justify-between items-center mb-2">
+            <div className="flex flex-wrap justify-between items-center gap-3 mb-2">
               <h3 className="text-xl font-bold text-white">Personal Information</h3>
               {!isEditing ? (
                 <button 
@@ -175,9 +202,10 @@ export default function MemberProfile() {
               ) : (
                 <button 
                   onClick={handleSave}
-                  className="text-sm px-4 py-2 rounded-lg bg-primary text-white hover:bg-primary/90 transition-colors flex items-center gap-2 shadow-[0_0_15px_rgba(var(--primary),0.5)] cursor-pointer"
+                  disabled={saving}
+                  className="text-sm px-4 py-2 rounded-lg bg-primary text-black font-bold hover:bg-primary/90 transition-colors flex items-center gap-2 shadow-[0_0_15px_rgba(0,255,178,0.3)] disabled:opacity-50 cursor-pointer"
                 >
-                  <Save className="w-4 h-4" /> Save Changes
+                  <Save className="w-4 h-4" /> {saving ? "Saving..." : "Save Changes"}
                 </button>
               )}
             </div>

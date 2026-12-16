@@ -178,14 +178,14 @@
       "createdAt": "2026-06-24T09:47:57.567Z"
     },
     {
-      "_id": "6a4b53f3eb160a3fef5cf067",
-      "memberId": "6a4b53f3eb160a3fef5cf066",
+      "_id": "6b22501911cef6ae78fda006",
+      "memberId": "6b22501911cef6ae78fda005",
       "amount": 1200,
-      "invoiceId": "INV-1783321587663-101",
+      "invoiceId": "INV-1797410841781-101",
       "status": "Partially Paid",
-      "date": "2026-07-06T07:06:27.663Z",
-      "updatedAt": "2026-07-06T07:06:27.677Z",
-      "createdAt": "2026-07-06T07:06:27.677Z"
+      "date": "2026-12-16T08:47:21.781Z",
+      "updatedAt": "2026-12-16T08:47:21.796Z",
+      "createdAt": "2026-12-16T08:47:21.796Z"
     }
   ],
   "notifications": [
@@ -319,7 +319,7 @@
       "target": "Latissimus Dorsi",
       "reps": "4 sets x 10 reps",
       "duration": "10 mins",
-      "img": "https://images.unsplash.com/photo-1605296867304-46d5465a25f1?q=80&w=600",
+      "img": "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=600",
       "instructions": [
         "Grip the pulldown bar wider than shoulder-width.",
         "Pull bar down to upper chest, squeezing lats.",
@@ -688,15 +688,6 @@
       "order": 2,
       "updatedAt": "2026-05-21T18:10:27.897Z",
       "createdAt": "2026-05-21T18:10:27.897Z"
-    },
-    {
-      "_id": "6a3ba6ff4666195a9e79f8ee",
-      "publicId": "mock_1782294271068",
-      "url": "https://images.unsplash.com/photo-1517838357463-d25dfeac3438?q=80&w=600",
-      "caption": "Gym Media",
-      "order": 3,
-      "updatedAt": "2026-06-24T09:44:31.075Z",
-      "createdAt": "2026-06-24T09:44:31.075Z"
     }
   ],
   "attendance": []

@@ -138,24 +138,24 @@ export default function MemberPayments() {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.1 }}
-          className="lg:col-span-2 relative rounded-3xl p-8 overflow-hidden group"
+          className="lg:col-span-2 relative rounded-3xl p-5 sm:p-8 overflow-hidden group"
         >
           {/* Card Background */}
           <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-background to-secondary/20 border border-white/10 rounded-3xl" />
           <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-[80px] group-hover:bg-primary/20 transition-colors duration-500" />
           
-          <div className="relative z-10 flex flex-col h-full justify-between gap-8">
-            <div className="flex justify-between items-start">
+          <div className="relative z-10 flex flex-col h-full justify-between gap-6 sm:gap-8">
+            <div className="flex flex-col sm:flex-row justify-between items-start gap-4">
               <div>
-                <span className={`px-3 py-1 text-xs font-bold rounded-full border flex items-center gap-1 w-max mb-4 ${getStatusColor(member?.membershipStatus)}`}>
+                <span className={`px-3 py-1 text-xs font-bold rounded-full border flex items-center gap-1 w-max mb-3 sm:mb-4 ${getStatusColor(member?.membershipStatus)}`}>
                   <ShieldCheck className="w-3 h-3" /> {member?.membershipStatus || "Inactive"}
                 </span>
-                <h2 className="text-3xl font-bold text-white">{getPlanName(member?.membershipDuration)}</h2>
-                <p className="text-muted-foreground mt-1">Full access to ON FITNESS STUDIO premium training arenas</p>
+                <h2 className="text-2xl sm:text-3xl font-bold text-white">{getPlanName(member?.membershipDuration)}</h2>
+                <p className="text-muted-foreground text-sm mt-1">Full access to ON FITNESS STUDIO premium training arenas</p>
               </div>
-              <div className="text-right">
-                <p className="text-3xl font-bold text-white">₹{member?.totalFee.toLocaleString()}</p>
-                <p className="text-sm text-muted-foreground">Contract Value</p>
+              <div className="sm:text-right shrink-0">
+                <p className="text-2xl sm:text-3xl font-bold text-white">₹{member?.totalFee.toLocaleString()}</p>
+                <p className="text-xs sm:text-sm text-muted-foreground">Contract Value</p>
               </div>
             </div>
 
@@ -337,15 +337,16 @@ export default function MemberPayments() {
       {/* Invoice Details / Printing Modal */}
       <AnimatePresence>
         {activeInvoice && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto no-print">
+          <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto no-print">
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="w-full max-w-lg bg-[#0B0F19] border border-white/10 rounded-3xl p-6 sm:p-8 relative my-8"
+              className="w-full max-w-lg bg-[#0B0F19] border border-white/10 rounded-3xl p-5 sm:p-8 relative my-8"
             >
               <button
                 onClick={() => setActiveInvoice(null)}
+                aria-label="Close invoice"
                 className="absolute top-4 right-4 p-2 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 text-white transition-all cursor-pointer"
               >
                 <X className="w-4 h-4" />
@@ -357,15 +358,15 @@ export default function MemberPayments() {
                 {/* Printable Invoice Container */}
                 <div 
                   id="printable-invoice" 
-                  className="p-6 rounded-2xl bg-white text-black border border-gray-200 shadow-lg space-y-6 font-sans"
+                  className="p-4 sm:p-6 rounded-2xl bg-white text-black border border-gray-200 shadow-lg space-y-5 font-sans"
                 >
-                  <div className="flex justify-between items-start border-b border-gray-200 pb-4">
+                  <div className="flex flex-wrap justify-between items-start gap-3 border-b border-gray-200 pb-4">
                     <div>
-                      <h2 className="text-2xl font-black tracking-tight text-black">ON FITNESS STUDIO</h2>
+                      <h2 className="text-xl sm:text-2xl font-black tracking-tight text-black">ON FITNESS STUDIO</h2>
                       <p className="text-xs text-gray-500 font-medium">Ganaur, Haryana (Owner: Sukchain Pahal)</p>
                       <p className="text-[10px] text-gray-400 font-medium">contact@onfitness.com | +91 9017319009</p>
                     </div>
-                    <div className="text-right">
+                    <div className="sm:text-right">
                       <span className="inline-block bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase px-2 py-0.5 rounded">
                         {activeInvoice.status}
                       </span>

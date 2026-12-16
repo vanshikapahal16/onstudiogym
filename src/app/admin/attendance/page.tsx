@@ -147,20 +147,20 @@ export default function AdminAttendancePage() {
           </p>
         </div>
         
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3 w-full md:w-auto">
           <Link
             href="/admin/common-qr"
-            className="px-4 py-2.5 bg-[#c39b62] hover:bg-[#b8956c] text-black font-extrabold uppercase tracking-wider text-xs rounded-xl flex items-center gap-2 shadow-[0_4px_15px_rgba(195,155,98,0.2)] transition-all"
+            className="flex-1 sm:flex-none justify-center px-4 py-2.5 bg-[#c39b62] hover:bg-[#b8956c] text-black font-extrabold uppercase tracking-wider text-xs rounded-xl flex items-center gap-2 shadow-[0_4px_15px_rgba(195,155,98,0.2)] transition-all whitespace-nowrap"
           >
-            <QrCode className="w-4 h-4" /> Get Common QR Poster
+            <QrCode className="w-4 h-4 shrink-0" /> Get Common QR Poster
           </Link>
           
           <button
             onClick={handleExportCSV}
             disabled={exporting}
-            className="px-4 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold uppercase tracking-wider text-xs rounded-xl flex items-center gap-2 transition-all disabled:opacity-50"
+            className="flex-1 sm:flex-none justify-center px-4 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold uppercase tracking-wider text-xs rounded-xl flex items-center gap-2 transition-all disabled:opacity-50 cursor-pointer whitespace-nowrap"
           >
-            <FileSpreadsheet className="w-4 h-4 text-[#c39b62]" />
+            <FileSpreadsheet className="w-4 h-4 text-[#c39b62] shrink-0" />
             {exporting ? "Exporting..." : "Export CSV"}
           </button>
         </div>
@@ -198,9 +198,9 @@ export default function AdminAttendancePage() {
             <div className="flex justify-between items-center pb-3 border-b border-white/5">
               <h3 className="font-bold text-sm uppercase tracking-wider text-[#c39b62]">Filters</h3>
               {(filterDate || filterEmail || filterMemberId) && (
-                <button
+                  <button
                   onClick={handleClearFilters}
-                  className="text-xxs uppercase tracking-wider text-slate-400 hover:text-white transition-colors"
+                  className="text-[10px] uppercase tracking-wider text-slate-400 hover:text-white transition-colors cursor-pointer"
                 >
                   Clear All
                 </button>
@@ -274,7 +274,7 @@ export default function AdminAttendancePage() {
                 reports.monthlyReport.map((rep) => (
                   <div key={rep.month} className="flex justify-between items-center text-xs">
                     <span className="font-mono text-slate-400 uppercase tracking-wider">{rep.month}</span>
-                    <span className="font-extrabold text-black bg-[#c39b62] px-2.5 py-0.5 rounded-full text-xxs">
+                    <span className="font-extrabold text-black bg-[#c39b62] px-2.5 py-0.5 rounded-full text-[10px]">
                       {rep.count} check-ins
                     </span>
                   </div>
@@ -287,10 +287,10 @@ export default function AdminAttendancePage() {
         {/* Right column: Main table list */}
         <div className="lg:col-span-3">
           <div className="bg-slate-950 border border-slate-800 rounded-3xl overflow-hidden shadow-xl flex flex-col min-h-[500px]">
-            <div className="p-6 border-b border-white/5 bg-white/[0.01] flex justify-between items-center">
+            <div className="p-5 sm:p-6 border-b border-white/5 bg-white/[0.01] flex flex-wrap justify-between items-center gap-2">
               <div>
                 <h3 className="font-black uppercase tracking-tight text-white text-base">Attendance Logs</h3>
-                <p className="text-xxs text-slate-500 uppercase tracking-widest mt-1">Gym entrance scanning history</p>
+                <p className="text-[10px] text-slate-500 uppercase tracking-widest mt-1">Gym entrance scanning history</p>
               </div>
               <div className="text-xs text-slate-400">
                 Found <span className="text-[#c39b62] font-bold">{logs.length}</span> matching entries
@@ -352,12 +352,12 @@ export default function AdminAttendancePage() {
                   <div className="block sm:hidden space-y-4">
                     {logs.map((log) => (
                       <div key={log._id} className="p-4 rounded-2xl border border-white/5 bg-white/[0.02] space-y-3">
-                        <div className="flex justify-between items-start">
-                          <div>
-                            <p className="text-sm font-bold text-white">{log.name}</p>
-                            <p className="text-xxs text-slate-400 font-mono mt-0.5">{log.email}</p>
+                        <div className="flex justify-between items-start gap-2">
+                          <div className="min-w-0">
+                            <p className="text-sm font-bold text-white truncate">{log.name}</p>
+                            <p className="text-[10px] text-slate-400 font-mono mt-0.5 break-all">{log.email}</p>
                           </div>
-                          <span className="inline-flex px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider bg-[#00FFB2]/10 text-[#00FFB2] border border-[#00FFB2]/20">
+                          <span className="inline-flex px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider bg-[#00FFB2]/10 text-[#00FFB2] border border-[#00FFB2]/20 shrink-0">
                             {log.status}
                           </span>
                         </div>
@@ -371,7 +371,7 @@ export default function AdminAttendancePage() {
                             <p className="font-mono text-slate-300">{log.time}</p>
                           </div>
                         </div>
-                        <div className="text-[10px] text-slate-600 font-mono border-t border-white/5 pt-2">
+                        <div className="text-[10px] text-slate-600 font-mono border-t border-white/5 pt-2 break-all">
                           ID: {log.userId}
                         </div>
                       </div>

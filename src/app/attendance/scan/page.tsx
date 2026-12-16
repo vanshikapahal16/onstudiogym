@@ -65,7 +65,7 @@ export default function AttendanceScanPage() {
   }, [router]);
 
   return (
-    <div className="min-h-screen bg-[#0B0F19] text-white flex flex-col items-center justify-center p-6 relative overflow-hidden font-sans">
+    <div className="min-h-[100dvh] bg-[#0B0F19] text-white flex flex-col items-center justify-center p-4 sm:p-6 relative overflow-y-auto font-sans">
       {/* Background glow effects */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <div className="absolute top-[20%] left-[10%] w-[60%] h-[60%] rounded-full bg-[#00FFB2]/10 blur-[180px]" />

@@ -145,16 +145,16 @@ export default function MemberNotifications() {
         </motion.div>
 
         {notifications.length > 0 && (
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button 
               onClick={handleMarkAllRead}
-              className="text-sm px-4 py-2 rounded-lg bg-white/5 text-white hover:bg-white/10 transition-colors border border-white/10 flex items-center gap-2 cursor-pointer"
+              className="flex-1 sm:flex-none justify-center text-xs sm:text-sm px-4 py-2 rounded-lg bg-white/5 text-white hover:bg-white/10 transition-colors border border-white/10 flex items-center gap-2 cursor-pointer"
             >
               <CheckCircle2 className="w-4 h-4" /> Mark all as read
             </button>
             <button 
               onClick={handleClearAll}
-              className="text-sm px-4 py-2 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-colors border border-red-500/20 flex items-center gap-2 cursor-pointer"
+              className="flex-1 sm:flex-none justify-center text-xs sm:text-sm px-4 py-2 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-colors border border-red-500/20 flex items-center gap-2 cursor-pointer"
             >
               <Trash2 className="w-4 h-4" /> Clear All
             </button>
@@ -201,11 +201,12 @@ export default function MemberNotifications() {
                     </p>
                   </div>
 
-                  <div className="opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity shrink-0">
                     <button 
                       onClick={() => handleDelete(notification._id)}
                       className="p-2 text-muted-foreground hover:text-red-500 hover:bg-red-500/10 rounded-lg transition-colors cursor-pointer"
                       title="Delete notification"
+                      aria-label="Delete notification"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>

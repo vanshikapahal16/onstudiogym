@@ -6,6 +6,10 @@ import { revalidatePath } from "next/cache";
 import { verifyAdminServerAction } from "@/middleware/auth";
 
 
+const BROKEN_URLS = new Set([
+  "https://images.unsplash.com/photo-1517838357463-d25dfeac3438?q=80&w=600",
+]);
+
 export type GalleryImage = {
   id: string;
   url: string;
@@ -16,29 +20,31 @@ export type GalleryImage = {
 export async function getGalleryImages(): Promise<GalleryImage[]> {
   try {
     await connectToDatabase();
-    
-    let images = await Gallery.find({}).sort({ order: 1 });
 
-    
+    // Clean up any legacy broken 404 mock entries automatically
+    await Gallery.deleteMany({ url: { $in: Array.from(BROKEN_URLS) } });
+
+    let images = await Gallery.find({}).sort({ order: 1, createdAt: -1 });
+
     // Seed default gallery images if database is empty
     if (images.length === 0) {
       console.log("🌱 Seeding real gallery database...");
       const defaultImages = [
         {
           publicId: "default_entrance_1",
-          url: "/images/gym/entrance_1.png",
+          url: "/images/gym/entrance_1.webp",
           caption: "ON FITNESS STUDIO Main Entrance",
           order: 0,
         },
         {
           publicId: "default_entrance_2",
-          url: "/images/gym/entrance_2.png",
+          url: "/images/gym/entrance_2.webp",
           caption: "ON FITNESS STUDIO - Ganaur Sign",
           order: 1,
         },
         {
           publicId: "default_owner_posing",
-          url: "/images/owner/owner_posing.png",
+          url: "/images/owner/owner_posing.webp",
           caption: "Founder & Head Coach Posing in Gym",
           order: 2,
         },
@@ -47,12 +53,14 @@ export async function getGalleryImages(): Promise<GalleryImage[]> {
       images = await Gallery.find({}).sort({ order: 1 });
     }
 
-    return images.map((img) => ({
-      id: img._id.toString(),
-      url: img.url,
-      caption: img.caption,
-      order: img.order ?? 0,
-    }));
+    return images
+      .filter((img) => img.url && !BROKEN_URLS.has(img.url))
+      .map((img) => ({
+        id: img._id.toString(),
+        url: img.url,
+        caption: img.caption,
+        order: img.order ?? 0,
+      }));
   } catch (error) {
     console.error("Error reading gallery data from DB:", error);
     return [];
@@ -120,7 +128,10 @@ export async function removeGalleryImage(id: string) {
     if (img && img.publicId) {
       try {
         const { deleteImage } = await import("@/lib/cloudinary");
-        const isVideo = img.url.includes("/video/upload/") || img.url.match(/\.(mp4|webm|ogg|mov)/i) !== null;
+        const isVideo =
+          img.url.startsWith("data:video/") ||
+          img.url.includes("/video/upload/") ||
+          img.url.match(/\.(mp4|webm|ogg|mov)(\?.*)?$/i) !== null;
         await deleteImage(img.publicId, isVideo);
       } catch (e) {
         console.error("Failed to delete from Cloudinary:", e);

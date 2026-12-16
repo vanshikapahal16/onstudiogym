@@ -88,7 +88,7 @@ export async function POST(req: NextRequest) {
     await Notification.create({
       userId: memberId,
       title: "Payment Received",
-      message: `We've successfully processed your payment of $${actualPayAmount}. Remaining dues: $${member.remainingAmount}.`,
+      message: `We've successfully processed your payment of ₹${actualPayAmount.toLocaleString()}. Remaining dues: ₹${member.remainingAmount.toLocaleString()}.`,
       type: "payment",
     });
 

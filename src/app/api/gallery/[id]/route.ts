@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { revalidatePath } from "next/cache";
 import { connectToDatabase } from "@/lib/db";
 import Gallery from "@/models/Gallery";
 import { deleteImage } from "@/lib/cloudinary";
@@ -22,11 +23,17 @@ export async function DELETE(req: NextRequest, props: { params: Promise<{ id: st
     }
 
     // Direct Cloudinary CDN Deletion
-    const isVideo = galleryItem.url.includes("/video/upload/") || galleryItem.url.match(/\.(mp4|webm|ogg|mov)/i) !== null;
+    const isVideo =
+      galleryItem.url.startsWith("data:video/") ||
+      galleryItem.url.includes("/video/upload/") ||
+      galleryItem.url.match(/\.(mp4|webm|ogg|mov)(\?.*)?$/i) !== null;
     await deleteImage(galleryItem.publicId, isVideo);
 
     // Database deletion
     await Gallery.findByIdAndDelete(params.id);
+
+    revalidatePath("/");
+    revalidatePath("/admin/gallery");
 
     return sendSuccess("Image successfully deleted from gallery and Cloudinary storage");
   } catch (error) {

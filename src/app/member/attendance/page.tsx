@@ -108,7 +108,7 @@ export default function MemberAttendance() {
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
         <StatCard 
           title="Total Attendance"
           value={totalCount.toString()}
@@ -154,7 +154,7 @@ export default function MemberAttendance() {
             </div>
           </div>
           
-          <div className="grid grid-cols-7 gap-2">
+          <div className="grid grid-cols-7 gap-1 sm:gap-2">
             {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(day => (
               <div key={day} className="text-center text-xs text-muted-foreground mb-2">{day}</div>
             ))}

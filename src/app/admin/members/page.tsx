@@ -24,6 +24,8 @@ import {
   Ban,
   Shield,
 } from "lucide-react";
+import { compressImageFile } from "@/lib/imageUtils";
+import SafeImage from "@/components/ui/SafeImage";
 
 interface Member {
   _id: string;
@@ -80,14 +82,14 @@ export default function MembersPage() {
   const [submitting, setSubmitting] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
-  // URL status filter detection
+  // URL status and search filter detection
   useEffect(() => {
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
       const statusParam = params.get("status");
-      if (statusParam) {
-        setStatusFilter(statusParam);
-      }
+      const searchParam = params.get("search");
+      if (statusParam) setStatusFilter(statusParam);
+      if (searchParam) setSearchQuery(searchParam);
     }
   }, []);
 
@@ -116,14 +118,15 @@ export default function MembersPage() {
     }
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setProfileImage(reader.result as string);
-      };
-      reader.readAsDataURL(file);
+      try {
+        const compressed = await compressImageFile(file, 800, 0.82);
+        setProfileImage(compressed);
+      } catch {
+        setFormError("Failed to read selected photo.");
+      }
     }
   };
 
@@ -134,6 +137,8 @@ export default function MembersPage() {
 
     try {
       const planName = membershipDuration === "1" ? "Monthly" : membershipDuration === "3" ? "Quarterly" : membershipDuration === "6" ? "Half-Yearly" : "Annual";
+      const parsedFee = parseFloat(totalFee);
+      const parsedPaid = parseFloat(totalPaid || "0");
       const res = await fetch("/api/members", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -144,8 +149,8 @@ export default function MembersPage() {
           address,
           membershipPlan: planName,
           membershipDuration: parseInt(membershipDuration),
-          totalFee: parseFloat(totalFee),
-          totalPaid: parseFloat(totalPaid),
+          totalFee: Number.isNaN(parsedFee) ? 0 : parsedFee,
+          totalPaid: Number.isNaN(parsedPaid) ? 0 : parsedPaid,
           profileImage: profileImage || undefined,
         }),
       });
@@ -453,9 +458,9 @@ export default function MembersPage() {
   return (
     <div className="space-y-6 flex flex-col h-full">
       {/* Header Actions */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div className="flex flex-1 w-full sm:w-auto gap-4">
-          <div className="relative flex-1 max-w-md">
+      <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3 sm:gap-4">
+        <div className="flex flex-col sm:flex-row flex-1 w-full sm:w-auto gap-3">
+          <div className="relative flex-1 sm:max-w-md">
             <Search className="w-4.5 h-4.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -517,7 +522,7 @@ export default function MembersPage() {
       ) : (
         <>
           {/* Desktop Table View */}
-          <div className="hidden lg:block glass-panel rounded-2xl border border-white/10 overflow-hidden">
+          <div className="hidden xl:block glass-panel rounded-2xl border border-white/10 overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
@@ -534,12 +539,14 @@ export default function MembersPage() {
                     <tr key={member._id} className="hover:bg-white/5 transition-colors group">
                       <td className="p-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center border border-white/10 overflow-hidden">
-                            {member.profileImage ? (
-                              <img src={member.profileImage} alt={member.fullName} className="w-full h-full object-cover" />
-                            ) : (
-                              <span className="text-sm font-bold text-white">{member.fullName.charAt(0).toUpperCase()}</span>
-                            )}
+                          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center border border-white/10 overflow-hidden shrink-0">
+                            <SafeImage
+                              src={member.profileImage}
+                              alt={member.fullName}
+                              fallbackText={member.fullName.charAt(0).toUpperCase()}
+                              containerClassName="text-sm"
+                              className="w-full h-full object-cover"
+                            />
                           </div>
                           <div>
                             <p className="text-sm font-bold text-white group-hover:text-primary transition-colors flex items-center gap-1.5">
@@ -670,23 +677,25 @@ export default function MembersPage() {
             </div>
           </div>
 
-          {/* Mobile Stacked Card View */}
-          <div className="block lg:hidden space-y-4">
+          {/* Mobile & Tablet Stacked Card View */}
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:hidden gap-4">
             {members.map((member) => (
               <motion.div
                 key={member._id}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="glass-panel p-5 rounded-2xl border border-white/10 space-y-4 bg-[#0B0F19]/60"
+                className="glass-panel p-4 sm:p-5 rounded-2xl border border-white/10 space-y-4 bg-[#0B0F19]/60"
               >
                 {/* Member Identity */}
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center border border-white/10 overflow-hidden">
-                    {member.profileImage ? (
-                      <img src={member.profileImage} alt={member.fullName} className="w-full h-full object-cover" />
-                    ) : (
-                      <span className="text-base font-bold text-white">{member.fullName.charAt(0).toUpperCase()}</span>
-                    )}
+                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center border border-white/10 overflow-hidden shrink-0">
+                    <SafeImage
+                      src={member.profileImage}
+                      alt={member.fullName}
+                      fallbackText={member.fullName.charAt(0).toUpperCase()}
+                      containerClassName="text-base"
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                   <div className="flex-1 min-w-0">
                     <h4 className="text-base font-bold text-white truncate flex items-center gap-1.5">
@@ -799,7 +808,7 @@ export default function MembersPage() {
           </div>
 
           {/* Pagination Footer */}
-          <div className="p-4 border-t border-white/10 bg-white/5 rounded-2xl flex items-center justify-between mt-auto">
+          <div className="p-4 border-t border-white/10 bg-white/5 rounded-2xl flex flex-wrap items-center justify-between gap-3 mt-auto">
             <p className="text-xs text-muted-foreground">
               Showing {(pagination.page - 1) * pagination.limit + 1} to {Math.min(pagination.page * pagination.limit, pagination.total)} of {pagination.total} members
             </p>

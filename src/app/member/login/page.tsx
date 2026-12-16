@@ -42,7 +42,7 @@ function LoginFormContent() {
   };
 
   return (
-    <div className="min-h-[100dvh] bg-[#0B0F19] flex items-center justify-center p-6 relative overflow-y-auto">
+    <div className="min-h-[100dvh] bg-[#0B0F19] flex items-center justify-center p-4 sm:p-6 relative overflow-y-auto">
       {/* Futuristic Background Glows */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <div className="absolute top-[20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-[#00FFB2]/10 blur-[150px]" />

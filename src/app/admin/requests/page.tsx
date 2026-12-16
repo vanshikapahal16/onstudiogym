@@ -153,10 +153,10 @@ export default function RequestsPage() {
             requests.map((req) => (
               <div key={req._id} className="p-5 space-y-4 hover:bg-white/[0.01] transition-colors">
                 <div className="flex justify-between items-start gap-4">
-                  <div>
-                    <h4 className="font-bold text-white text-base">{req.fullName}</h4>
+                  <div className="min-w-0">
+                    <h4 className="font-bold text-white text-base truncate">{req.fullName}</h4>
                     <p className="text-xs text-gray-400 mt-1">{req.phoneNumber}</p>
-                    <p className="text-xs text-gray-500 font-mono mt-0.5">{req.email}</p>
+                    <p className="text-xs text-gray-500 font-mono mt-0.5 break-all">{req.email}</p>
                   </div>
                   <span
                     className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium shrink-0 ${
@@ -194,8 +194,8 @@ export default function RequestsPage() {
 
       {/* Passkey Modal */}
       {passkeyModal.isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-[#0B0F19] border border-white/10 rounded-2xl p-6 max-w-sm w-full shadow-2xl relative">
+        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 bg-black/60 backdrop-blur-sm overflow-y-auto">
+          <div className="bg-[#0B0F19] border border-white/10 rounded-2xl p-6 max-w-sm w-full shadow-2xl relative my-8">
             <button 
               onClick={() => setPasskeyModal({ isOpen: false, passkey: null, name: null })}
               className="absolute top-4 right-4 text-gray-400 hover:text-white"
